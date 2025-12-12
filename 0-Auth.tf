@@ -1,6 +1,5 @@
 provider "aws" {
   region  = "us-west-2"
-  profile = "default"
 }
 
 terraform {
@@ -13,17 +12,44 @@ terraform {
 }
 
 
-# ssh -i "keylab1.3.pem" ec2-user@35.88.46.221 or whatever your public IP is on the output
-# sudo cat /var/lib/jenkins/secrets/initialAdminPassword -grab your password for jenkins setup
-# type "exit" to exit the ssh session
-
 # ------------------------------------------------------------------
 # NOTES FOR YOU (Reference)
 # ------------------------------------------------------------------
 # in order to find this ssh link clck your ec2 then click connect, then ssh clinet and after that copy under "Example"
-# SSH Command: ssh -i "keylab1.3.pem" ec2-user@<PUBLIC_IP>
+# SSH Command: ssh -i "keylab1.3.pem" ec2-user@ec2-54-70-89-79.us-west-2.compute.amazonaws.com
 # Get Password: sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 # ------------------------------------------------------------------
+# ssh -i "keylab1.3.pem" ec2-user@35.88.46.221 or whatever your public IP is on the output
+# sudo cat /var/lib/jenkins/secrets/initialAdminPassword -grab your password for jenkins setup
+# type "exit" to exit the ssh session
+
+
+# sudo systemctl restart jenkins this is the restart jenkins for permissions purposes
+
+
+
+
+#this is to check if you have the necessary devops tools installed- for jenkins to work properly
+/* echo "--- DEVOPS TOOL CHECK ---"
+git --version
+docker --version
+terraform --version
+python3 --version
+java -version
+aws --version
+echo "-----------------------" */
+
+
+
+
+
+
+
+
+
+
+
+
 
 # 1. Get the latest Amazon Linux 2023 (Kernel 6.12)
 data "aws_ami" "amazon_linux_2023" {
@@ -75,7 +101,7 @@ resource "aws_instance" "jenkins_server" {
   vpc_security_group_ids = [aws_security_group.jenkins_sg.id]
 
   # CRITICAL UPDATE: This allows you to SSH in with your existing key
-  key_name = "keylab1.3" 
+  key_name = "keypair" 
 
   # NOTE: If you want this in your "Shared Services" VPC, 
   # you must uncomment and add your subnet ID below:
